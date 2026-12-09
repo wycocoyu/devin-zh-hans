@@ -11,18 +11,33 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
 const APP = (() => {
+  if (process.platform === 'darwin') {
+    const c = [process.env.DEVIN_INSTALL, '/Applications/Devin.app/Contents',
+      path.join(os.homedir(), 'Applications', 'Devin.app', 'Contents')];
+    for (const p of c) {
+      if (!p) continue;
+      const inst = p.endsWith('.app') ? path.join(p, 'Contents') : p;
+      if (fs.existsSync(path.join(inst, 'Resources', 'app', 'product.json'))) return inst;
+    }
+    return null;
+  }
   const c = [process.env.DEVIN_INSTALL,
     path.join(process.env.LOCALAPPDATA || '', 'Programs', 'Devin'), 'C:\\Program Files\\Devin'];
   for (const p of c) if (p && fs.existsSync(path.join(p, 'Devin.exe'))) return p;
   return null;
 })();
 
-const chunkDir = path.join(APP, 'resources', 'app', 'out', 'vs', 'workbench',
+const RES = process.platform === 'darwin' ? 'Resources' : 'resources';
+const chunkDir = path.join(APP, RES, 'app', 'out', 'vs', 'workbench',
   'devin-webapp-host', 'assets');
-// 3.11 chunk 名以 entry-host-… 开头；3.14 变为 chunk-entry-host-…（双前缀动态定位）。
-const PREFIXES = ['entry-host-editor-mode-menu', 'chunk-entry-host-editor-mode-menu'];
+// 3.11 chunk 名以 entry-host-… 开头；3.14 变为 chunk-entry-host-editor-mode-menu-…；
+// 3.16.16 拆成 chunk-entry-host-standalone-…（三种前缀动态定位）。
+const PREFIXES = ['entry-host-editor-mode-menu', 'chunk-entry-host-editor-mode-menu',
+  'chunk-entry-host-standalone'];
+const GUARDS = { 'Mt.isInitialized||Eu()': 'mu', 'at.isInitialized||Jd()': 'mu', 'ut.isInitialized||Mf()': 'Zu' };
 let chunkPath = null;
 for (const f of fs.readdirSync(chunkDir)) {
   if (PREFIXES.some((p) => f.startsWith(p)) && f.endsWith('.js')) {
@@ -31,6 +46,12 @@ for (const f of fs.readdirSync(chunkDir)) {
   }
 }
 const src = fs.readFileSync(chunkPath, 'utf8');
+// 资源根跟锚点走：3.16.16 起是 Zu，不再是 mu。
+const ROOT = (() => {
+  for (const [guard, root] of Object.entries(GUARDS)) if (src.includes(guard)) return root;
+  return 'mu';
+})();
+console.log('chunk: ' + path.basename(chunkPath) + ' | 资源根: ' + ROOT);
 
 // ── 1. 载荷直接用当前产物（不依赖安装目录里的历史形态）──
 const zhPath = path.join(__dirname, '..', 'assets', 'webapp-i18n.json');
@@ -38,9 +59,9 @@ const zh = JSON.parse(fs.readFileSync(zhPath, 'utf8'));
 console.log('载荷: ' + Object.keys(zh).length + ' 个命名空间, '
   + Object.values(zh).reduce((a, o) => a + Object.keys(o).length, 0) + ' 条');
 
-// ── 2. 模拟 Devin 的英文资源 mu（取真实 chunk 里 mu = yl 的形态）──
-// 只用截图里出现过的 key 造一个最小 mu，验证合并与查找。
-const mu = {
+// ── 2. 模拟 Devin 的英文资源（3.11/3.14 叫 mu，3.16.16 叫 Zu）──
+// 只用截图里出现过的 key 造一个最小资源根，验证合并与查找。
+const resourceRoot = {
   sidebar: {
     automations: 'Automations',
     recent: 'Recent',
@@ -63,7 +84,8 @@ const dz = "function __dz(a,b){for(var k in b){var v=b[k];"
   + "if(v&&typeof v===\"object\"&&!Array.isArray(v)){"
   + "__dz(a[k]&&typeof a[k]===\"object\"?a[k]:(a[k]={}),v)}"
   + "else{a[k]=v}}return a}";
-const stmt = dz + ';__dz(mu||(mu={}),' + JSON.stringify(zh) + ')';
+globalThis[ROOT] = resourceRoot;
+const stmt = dz + ';' + ROOT + '&&(__dz(' + ROOT + '||(' + ROOT + '={}),' + JSON.stringify(zh) + '))';
 eval(stmt);
 
 // ── 4. 模拟 i18next 的 key 查找：优先匹配最长命名空间，其余点号保留在扁平 key 中 ──
@@ -71,8 +93,8 @@ function t(key) {
   const parts = key.split('.');
   for (let i = parts.length - 1; i > 0; i--) {
     const ns = parts.slice(0, i).join('.');
-    if (!mu[ns]) continue;
-    const value = mu[ns][parts.slice(i).join('.')];
+    if (!resourceRoot[ns]) continue;
+    const value = resourceRoot[ns][parts.slice(i).join('.')];
     if (typeof value === 'string') return value;
   }
   return key;
@@ -122,14 +144,14 @@ for (const [ns, k, en] of guards) {
     console.log('⚠ guard ' + ns + '.' + k + ' 已被载荷覆盖，需换一个');
     process.exit(1);
   }
-  mu[ns] = mu[ns] || {};
-  mu[ns][k] = en;
+  resourceRoot[ns] = resourceRoot[ns] || {};
+  resourceRoot[ns][k] = en;
 }
 // 重新跑一遍注入（此时 mu 里已有上面这些「未覆盖」的英文）
 eval(stmt);
 let guardPass = 0;
 for (const [ns, k, en] of guards) {
-  const got = mu[ns] && mu[ns][k];
+  const got = resourceRoot[ns] && resourceRoot[ns][k];
   const ok = got === en;
   if (ok) guardPass++;
   console.log((ok ? '✓' : '✗') + ' ' + (ns + '.' + k).padEnd(50) + ' → ' + got);

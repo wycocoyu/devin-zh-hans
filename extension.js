@@ -302,18 +302,42 @@ function applyExtensionManifests(ctx) {
 //   （`localSettings.general.openEditorSettings.label`）。全量算下来会丢 7,843 个
 //   英文 key。所以注入一个递归合并函数，把中文逐层写进现有英文对象。
 const WEBAPP_DIR = 'out/vs/workbench/devin-webapp-host';
-// 3.11 的锚点是 Mt.isInitialized||Eu()；3.14 混淆名变为 at/Jd（资源根 mu 两个版本都没变，
-// 已验证：translation:t?JSON.parse(JSON.stringify(mu)):mu, review:hu 原样保留）。
-// 两个锚点都接受：新装 Devin 自动用新锚点，旧版继续用旧锚点，互不干扰。
-const HOST_ANCHORS = ['Mt.isInitialized||Eu()', 'at.isInitialized||Jd()'];
-// 3.11 的 chunk 名以 entry-host-… 开头；3.14 变为 chunk-entry-host-…（Vite/rolldown 新前缀）。
-const HOST_CHUNK_PREFIXES = ['entry-host-editor-mode-menu', 'chunk-entry-host-editor-mode-menu'];
+// 3.11 的锚点是 Mt.isInitialized||Eu()；3.14 混淆名变为 at/Jd；
+// 3.16.16（VS Code 1.141.2）变为 ut/Mf，且资源根由 mu 换成 Zu（`Zu=Hl` 在 ed() 里赋值）。
+// 三个锚点都接受：新装 Devin 自动用新锚点，旧版继续用旧锚点，互不干扰。
+const HOST_ANCHORS = ['Mt.isInitialized||Eu()', 'at.isInitialized||Jd()', 'ut.isInitialized||Mf()'];
+// 锚点 -> 英文资源根变量名。3.16.16 的 Mf() 读的是 Zu（review 命名空间是 Qu，本插件不碰）。
+const HOST_ANCHOR_ROOTS = {
+  'Mt.isInitialized||Eu()': 'mu',
+  'at.isInitialized||Jd()': 'mu',
+  'ut.isInitialized||Mf()': 'Zu',
+};
+// 3.11 的 chunk 名以 entry-host-… 开头；3.14 变为 chunk-entry-host-editor-mode-menu-…；
+// 3.16.16 拆成 chunk-entry-host-standalone-…（i18n 入口从菜单 chunk 移到独立入口）。
+const HOST_CHUNK_PREFIXES = ['entry-host-editor-mode-menu', 'chunk-entry-host-editor-mode-menu',
+  'chunk-entry-host-standalone'];
 const HOST_MARK = '/*devin-zh*/';
 const HOST_END = '/*/devin-zh*/';
 
 function hostAnchorIn(s) {
   for (const a of HOST_ANCHORS) if (s.includes(a)) return a;
   return null;
+}
+
+function rootOf(anchor) {
+  return HOST_ANCHOR_ROOTS[anchor] || 'mu';
+}
+
+// 载荷里可能吞着旧锚点（旧式插入把 `Mt.isInitialized||Eu()` 写进了载荷），
+// 直接全文搜会拿到已经失效的锚点。先把载荷整段抹掉再找，找不到才退回全文。
+function realAnchor(s) {
+  const a0 = s.indexOf(HOST_MARK);
+  const b0 = s.indexOf(HOST_END);
+  if (a0 >= 0 && b0 > a0) {
+    const a = hostAnchorIn(s.slice(0, a0) + s.slice(b0 + HOST_END.length));
+    if (a) return a;
+  }
+  return hostAnchorIn(s);
 }
 
 function findHostChunk(app) {
@@ -343,17 +367,20 @@ function findHostChunk(app) {
  * 这样既覆盖中文，又保留该命名空间里未被翻译的英文 key。
  * 用递归函数会踩两个坑：`function` 声明不能出现在逗号表达式里（语法错误），
  * 以及把点号 key 当路径展开会破坏原有结构。
+ *
+ * 整段用 `根&&(...)` 包一层：根变量尚未赋值时直接跳过合并，保留英文且不抛 TypeError
+ * （3.16.16 里 Zu 在 ed() 里赋值，调用链 If() → pV() 保证已就绪，这里只是兑底）。
  */
-function makePayload(zh) {
+function makePayload(zh, root) {
   const parts = [];
   for (const ns of Object.keys(zh)) {
     // 命名空间名本身是安全标识符时用 .x，否则用 ["x"]
     const init = /^[A-Za-z_$][\w$]*$/.test(ns)
-      ? 'mu.' + ns + '||(mu.' + ns + '={})'
-      : 'mu[' + JSON.stringify(ns) + ']||(mu[' + JSON.stringify(ns) + ']={})';
+      ? root + '.' + ns + '||(' + root + '.' + ns + '={})'
+      : root + '[' + JSON.stringify(ns) + ']||(' + root + '[' + JSON.stringify(ns) + ']={})';
     parts.push('Object.assign(' + init + ',' + JSON.stringify(zh[ns]) + ')');
   }
-  return HOST_MARK + parts.join(',') + HOST_END;
+  return HOST_MARK + root + '&&(' + parts.join(',') + ')' + HOST_END;
 }
 
 // 用当前 Electron/Node 对完整 ES module 做语法检查。先在临时文件验证，失败则不碰原 chunk。
@@ -397,9 +424,11 @@ function applyWebappI18n(ctx) {
     return { webapp: false, changed: false };
   }
 
-  const payload = makePayload(zh);
-
   let s = fs.readFileSync(chunk, 'utf8');
+
+  const anchorNow = realAnchor(s);
+  if (!anchorNow) return { webapp: false, changed: false };
+  let payload = makePayload(zh, rootOf(anchorNow));
 
   // 已有载荷：按位置整体替换（旧式 addResourceBundle 的也走这里，会被换成新形态）
   const a0 = s.indexOf(HOST_MARK);
@@ -425,6 +454,8 @@ function applyWebappI18n(ctx) {
       anchor = hostAnchorIn(next);
     }
     if (anchor) {
+      // 锚点可能是从旧载荷里补回来的，根变量必须跟着这个锚点走
+      payload = makePayload(zh, rootOf(anchor));
       const at2 = next.indexOf(anchor);
       // 摘掉旧载荷后，载荷原本占据的表达式位置可能只剩一个孤立的分隔逗号
       // （`function wR(){,at.isInitialized||Jd()}` —— 1.2.x 的旧式插入把载荷放在
@@ -449,7 +480,7 @@ function applyWebappI18n(ctx) {
     return { webapp: true, changed: true };
   }
 
-  const anchor = hostAnchorIn(s);
+  const anchor = anchorNow;
   const at = anchor ? s.indexOf(anchor) : -1;
   if (at < 0) return { webapp: false, changed: false };
   backup(chunk);

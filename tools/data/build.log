@@ -1,31 +1,31 @@
-Devin 安装目录 : C:\Users\27837\AppData\Local\Programs\Devin\resources\app
-中文语言包     : C:\Users\27837\.devin\extensions\ms-ceintl.vscode-language-pack-zh-hans-1.131.0-universal
-NLS 译文条数   : 6925 （来自 23 个词表）
+Devin 安装目录 : /Applications/Devin.app/Contents/Resources/app
+中文语言包     : /Users/mac/.devin/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.0-universal
+NLS 译文条数   : 7059 （来自 24 个词表）
 
-[1] NLS 补充表: 0 条 / 0 个源文件
-    ⚠ 未命中译文: 99 ['{0} {1}', '{0} · {1}', '{0}: {1}']
-[2b] 品牌与上下文回正: 77 条
-[2] main.i18n.json: 剔除死条目 1 条, 新增 0 条, 总 27,398 条, 2.16 MB
-[3] DOM 通用词典: 12,385 条（由 27,547 条 NLS 原文反查）(0.73 MB)
+[1] NLS 补充表: 6864 条 / 759 个源文件
+    ⚠ 未命中译文: 93 ['{0} {1}', '{0} · {1}', '{0}: {1}']
+[2b] 品牌与上下文回正: 119 条
+[2] main.i18n.json: 剔除死条目 1690 条, 新增 6864 条, 总 27,486 条, 2.17 MB
+[3] DOM 通用词典: 12,592 条（由 27,629 条 NLS 原文反查）(0.74 MB)
 
-[4] webapp 词表: 28887 条
+[4] webapp 词表: 31656 条
     人工校订词表: 563 条
-    assets/ui-strings-zh.json: 23,703 条 (1.72 MB)
-    Webapp 精确键覆盖: 42 条
-    assets/webapp-i18n.json: 32,195 条 / 426 个命名空间 (1.91 MB)
+    assets/ui-strings-zh.json: 25,908 条 (1.93 MB)
+    Webapp 精确键覆盖: 59 条
+    assets/webapp-i18n.json: 34,686 条 / 457 个命名空间 (2.07 MB)
 
-[5] 扩展贡献点译文: 230 条 / 字段 230
+[5] 扩展贡献点译文: 158 条 / 字段 158
 
 {
- "devinDir": "C:\\Users\\27837\\AppData\\Local\\Programs\\Devin\\resources\\app",
- "langpackDir": "C:\\Users\\27837\\.devin\\extensions\\ms-ceintl.vscode-language-pack-zh-hans-1.131.0-universal",
+ "devinDir": "/Applications/Devin.app/Contents/Resources/app",
+ "langpackDir": "/Users/mac/.devin/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.0-universal",
  "langpackVersion": "1.131.0",
- "nlsPairs": 0,
- "nlsFiles": 0,
- "nlsTotal": 27398,
- "uiDict": 12385,
- "webappDict": 28887,
- "webappI18n": 32195,
- "extFields": 230,
- "extZh": 230
+ "nlsPairs": 6864,
+ "nlsFiles": 759,
+ "nlsTotal": 27486,
+ "uiDict": 12592,
+ "webappDict": 31656,
+ "webappI18n": 34686,
+ "extFields": 158,
+ "extZh": 158
 }

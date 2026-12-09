@@ -111,11 +111,16 @@ class GeneratedArtifacts(unittest.TestCase):
                 else:
                     self.assertEqual(actual, z, "%s.%s" % (name, k))
 
-    def test_share_user_edits_keeps_devin_cloud(self):
+    def test_devin_cloud_stays_english(self):
+        # 3.16.16 删掉了 devin.acp.shareUserEdits 设置，不能再写死那一个 key：
+        # 改为对整张内置扩展贡献点表断言——英文里出现 Devin Cloud 的，中文必须原样保留。
         zh = rd(os.path.join(HERE, "..", "assets", "ext-manifest.zh.json"))
-        text = zh["windsurf.contributes.configuration.properties.devin.acp.shareUserEdits.description"]
-        self.assertIn("Devin Cloud", text)
-        self.assertNotIn("Devin 云会话", text)
+        en = rd(os.path.join(HERE, "..", "assets", "ext-manifest.en.json"))
+        hits = [k for k, v in en.items() if "Devin Cloud" in v]
+        for k in hits:
+            self.assertIn("Devin Cloud", zh.get(k, ""), k)
+        for k, v in zh.items():
+            self.assertNotIn("Devin 云会话", v, k)
 
 
 class NoHalfWrite(unittest.TestCase):

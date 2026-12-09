@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.4.0
+
+适配 **Devin 1.141.2 / windsurf 3.16.16**（macOS 实机），并让构建工具链原生支持 macOS。
+
+- **适配 3.16.16 的 webapp 入口迁移。** i18n 入口从 `chunk-entry-host-editor-mode-menu-*.js`
+  搬到 `chunk-entry-host-standalone-*.js`，i18next 守卫变成 `ut.isInitialized||Mf()`，
+  **英文资源根从 `mu` 换成 `Zu`**（`Zu=Hl` 在 `ed()` 里赋值，调用链 `If() → pV()` 保证注入时已就绪）。
+  插件以锚点数组 + 锚点到资源根的映射同时兼容 3.11 / 3.14 / 3.16.16；载荷整段用
+  `Zu&&(...)` 包一层，资源根未就绪时跳过合并而不是抛 TypeError。
+  `extension.js`、`verify_layers.js`、`verify_integrity.py`、`extract_webapp_i18n.js` 同步三前缀/三守卫。
+- **构建工具链支持 macOS。** `tools/_paths.py` 与 `tools/extract_webapp_i18n.js` 原先只认
+  Windows（`Devin.exe` / `%LOCALAPPDATA%`），现在按平台探测 `/Applications/Devin.app/Contents`
+  与 `~/Applications/Devin.app`，`Resources/app` 大小写、语言包清单
+  （`~/Library/Application Support/devin/languagepacks.json`）与 CLI 路径一并对齐。
+- **webapp 层新增 2,908 条**（`tools/data/zh/webapp/w47–w54.json`）：3.16.16 相对 3.14 新增
+  3,186 个 key、33 个新命名空间（MCP 市场、Google Chat、Claude Code Connect、安全引导、
+  插件与技能、GPU 徽标、计划文件等）。i18next 覆盖表 32,233 → **34,686 条 / 457 命名空间**，
+  唯一未覆盖英文 25,277 → 27,342 中的 427 条（98.4% 覆盖）。
+- **NLS 层新增 132 条**（`tools/data/zh/n15.json`），3.16.16 新缺口全量补齐；
+  助记符按官方语言包惯例改为 `中文(&&X)`（`&&Insert` → `插入(&&I)`、
+  `Re&&vert File` → `还原文件(&&V)`），不再出现 `&&` 后接汉字。
+- **内置扩展贡献点重排。** 3.16.16 的 `windsurf` 扩展从 142 个字段缩到 70 个
+  （大量命令并入 webapp UI），计划按位置键重建后 158/158 全部有中文；
+  补 `Set up Computer Use (macOS permissions)` 与 EU/FedRAMP 门户 URL 两条新文案。
+- **精确键覆盖新增 `voiceCall.spaceKey`。** 3.16.16 新文案把 `Space` 译成「空间」，
+  会污染语音通话里的按键名；按 key 撤销为原文。
+- 验证：`test_installation.js` 13/13（含新增 3.16.16 chunk 形态用例）、
+  `test_dom_runtime.js` 9/9、`test_i18n_overrides.js` 3/3、`test_webapp_overrides.py` 7/7、
+  `check_translations.py` 102 个词表零错误、`verify_layers.js --apply` 43 项全绿
+  （载荷 34,686 key 命中率 100%、`node --check` 通过、完整性校验 11/11）。
+
 ## 1.3.1
 
 适配 **windsurf 3.14.30825 / 30833**，并修复 issue #3 报告的「更新后汉化失效」。

@@ -1,13 +1,38 @@
 {
- "chunk": "chunk-entry-host-editor-mode-menu-2k2EH-7U.js",
- "namespaces": 427,
- "totalKeys": 32764,
- "uniqueEnglish": 25277,
- "coveredKeys": 32232,
- "coveredEnglish": 24928,
- "missing": 532,
- "todo": 330,
+ "chunk": "chunk-entry-host-standalone-DcPYuJuW.js",
+ "namespaces": 458,
+ "totalKeys": 35358,
+ "uniqueEnglish": 27342,
+ "coveredKeys": 34708,
+ "coveredEnglish": 26915,
+ "missing": 650,
+ "todo": 363,
  "missingList": [
+  {
+   "ns": "releaseManager",
+   "key": "watcherTeamsList",
+   "en": "{{names, list(type: unit)}}"
+  },
+  {
+   "ns": "onboardingRedesign",
+   "key": "slackAgent",
+   "en": "AGENT"
+  },
+  {
+   "ns": "onboardingRedesign",
+   "key": "slackQaName",
+   "en": "Quality Assurance {{botName}}"
+  },
+  {
+   "ns": "onboardingRedesign",
+   "key": "slackVip",
+   "en": "VIP"
+  },
+  {
+   "ns": "onboardingRedesign",
+   "key": "slackDevinBy",
+   "en": "Devin by Cognition"
+  },
   {
    "ns": "artifactShares",
    "key": "version",
@@ -37,6 +62,21 @@
    "ns": "mcpConfiguration",
    "key": "http",
    "en": "HTTP"
+  },
+  {
+   "ns": "mcpDuplicates",
+   "key": "setupValue.pair",
+   "en": "{{field}}: {{value}}"
+  },
+  {
+   "ns": "mcpDuplicates",
+   "key": "setupValueLabel.authOauth",
+   "en": "OAuth"
+  },
+  {
+   "ns": "mcpDuplicates",
+   "key": "moreFlags",
+   "en": "+{{formattedCount}}"
   },
   {
    "ns": "manageAccess",
@@ -82,6 +122,31 @@
    "ns": "pluginAudience",
    "key": "selectedNames",
    "en": "{{names, list}}"
+  },
+  {
+   "ns": "pluginProductSelector",
+   "key": "selected",
+   "en": "{{products, list(style: narrow)}}"
+  },
+  {
+   "ns": "pluginMarketplace",
+   "key": "manifestDialog.description",
+   "en": "Four lists decide which plugins {{who}} get. <chip>requiredPlugins</chip> installs them, <chip>optionalPlugins</chip> offers them without installing, <chip>disabledPlugins</chip> keeps them without doing either, and <chip>forbiddenPlugins</chip> blocks them — that one also takes a glob, like <chip>acme/*</chip>. <docsLink>See the manifest format</docsLink>"
+  },
+  {
+   "ns": "pluginInstallWarning",
+   "key": "mcp.sharedSignInOrg",
+   "en": "<strong>This sign-in is shared with your organization, not just you.</strong> This MCP is installed for your organization, so everyone who can use it will act as the {{name}} account you sign in with. Sign in with a service account, not your personal account."
+  },
+  {
+   "ns": "pluginInstallWarning",
+   "key": "mcp.sharedSignInOrgNamed",
+   "en": "<strong>This sign-in is shared with {{owner}}, not just you.</strong> This MCP is installed for the {{owner}} organization, so everyone there who can use it will act as the {{name}} account you sign in with. Sign in with a service account, not your personal account."
+  },
+  {
+   "ns": "pluginInstallWarning",
+   "key": "mcp.sharedSignInEnterprise",
+   "en": "<strong>This sign-in is shared with your enterprise, not just you.</strong> This MCP is installed for your enterprise, so everyone who can use it will act as the {{name}} account you sign in with. Sign in with a service account, not your personal account."
   },
   {
    "ns": "pluginContents",
@@ -165,6 +230,16 @@
   },
   {
    "ns": "admin",
+   "key": "turbopuffer.title",
+   "en": "Turbopuffer"
+  },
+  {
+   "ns": "admin",
+   "key": "storageMigrations.restoreOrgsDescription",
+   "en": "Copies the data of orgs that were deleted when this account flipped into its dedicated bucket. The orgs stay deleted while the copy runs. Once an org shows as copied, restore it from its organization page."
+  },
+  {
+   "ns": "admin",
    "key": "orgMembers.enterpriseRoleNames",
    "en": "{{roles, list}}"
   },
@@ -172,6 +247,16 @@
    "ns": "admin",
    "key": "lifeguardEvals.performance.metrics.f1",
    "en": "F1"
+  },
+  {
+   "ns": "admin",
+   "key": "userGeoRestriction.dialog.description",
+   "en": "New sessions for this user in {{account}} will no longer be restricted. Sessions already restricted go back to normal at their next message, unless they are also restricted for someone else. The restriction returns if they connect from a restricted region again."
+  },
+  {
+   "ns": "admin",
+   "key": "billingPhases.dollarPhaseRepricingHelp",
+   "en": "On a dollars phase the display ACU price, or the in-commit ACU price when no display price is set, also converts Devin and Review ACUs to dollars, so changing it re-prices that phase's history. Platform fee changes apply to new Desktop/CLI usage only."
   },
   {
    "ns": "admin",
@@ -197,6 +282,11 @@
    "ns": "modelPickerMock",
    "key": "anthropicModels",
    "en": "Anthropic"
+  },
+  {
+   "ns": "modelPickerMock",
+   "key": "fusion",
+   "en": "Fusion"
   },
   {
    "ns": "modelPickerMock",
@@ -260,8 +350,18 @@
   },
   {
    "ns": "analyticsRevamp",
+   "key": "cloud.keys.fusion",
+   "en": "Fusion"
+  },
+  {
+   "ns": "analyticsRevamp",
    "key": "local.billingProducts.cli",
    "en": "CLI"
+  },
+  {
+   "ns": "analyticsRevamp",
+   "key": "reviewDashboard.orgFilterUnavailableBody_customerPaid",
+   "en": "Organization filtering for Review requires organization-level billing attribution. This account isn't billed per organization, so the Review metrics below cover everything except the partner-paid organizations."
   },
   {
    "ns": "analyticsRevamp",
@@ -290,6 +390,11 @@
   },
   {
    "ns": "analyticsRevamp",
+   "key": "autoapprover.cuts.countOf",
+   "en": "{{part}} of {{whole}}"
+  },
+  {
+   "ns": "analyticsRevamp",
    "key": "bots.botsSeries",
    "en": "{{botNamePlural}}"
   },
@@ -302,6 +407,11 @@
    "ns": "auth",
    "key": "upgrade.freeFeatureDeepWiki",
    "en": "DeepWiki"
+  },
+  {
+   "ns": "auth",
+   "key": "upgrade.freeFeatureReview",
+   "en": "Devin Review"
   },
   {
    "ns": "apps",
@@ -325,6 +435,26 @@
   },
   {
    "ns": "automations",
+   "key": "templateCopy.pylon-engineering-escalation.description",
+   "en": "When support escalates a Pylon issue to engineering, Devin finds the root cause, reproduces it, suggests a fix, and reports back in the internal Slack thread — tagging the likely owner and filing a Linear ticket if that's where escalations live."
+  },
+  {
+   "ns": "automations",
+   "key": "templateCopy.issue-fix.name",
+   "en": "/devin Issue Fix"
+  },
+  {
+   "ns": "automations",
+   "key": "batchingLockedDescription",
+   "en": "Matching events are collected and handled together in one run. Batching can't be turned off, and the trigger type, actions, replies and Preflight checks of this automation can't be changed. Changes to trigger conditions apply to events that arrive after you save"
+  },
+  {
+   "ns": "automations",
+   "key": "ownerBot",
+   "en": "{{botName}}"
+  },
+  {
+   "ns": "automations",
    "key": "filterSelection",
    "en": "{{labels, list(type: unit)}}"
   },
@@ -337,6 +467,16 @@
    "ns": "automations",
    "key": "eventTypeName.webhook",
    "en": "Webhook"
+  },
+  {
+   "ns": "automations",
+   "key": "nonOrgUsersWarning",
+   "en": "Linked Devin users outside this org can start this automation. Their messages may contain prompt injection. Limit network and tool access with a restrictive security profile, or stop allowing mentions from “All Devin users, including non-org”."
+  },
+  {
+   "ns": "automations",
+   "key": "usergroupIdPlaceholder",
+   "en": "S0123ABCD"
   },
   {
    "ns": "automations",
@@ -357,6 +497,16 @@
    "ns": "automations",
    "key": "preflightStep.webhookUrlPlaceholder",
    "en": "https://example.com/devin/preflight"
+  },
+  {
+   "ns": "automations",
+   "key": "codeStep.runtimePython",
+   "en": "Python"
+  },
+  {
+   "ns": "automations",
+   "key": "codeStep.runtimeBash",
+   "en": "Bash"
   },
   {
    "ns": "automations",
@@ -485,6 +635,11 @@
   },
   {
    "ns": "billing",
+   "key": "planCard.devinReview",
+   "en": "Devin Review"
+  },
+  {
+   "ns": "billing",
    "key": "planCard.devinWiki",
    "en": "Devin Wiki"
   },
@@ -530,6 +685,11 @@
   },
   {
    "ns": "billing",
+   "key": "purchaseCredits.total.extra",
+   "en": "+{{amount}}"
+  },
+  {
+   "ns": "billing",
    "key": "reviewHistory.pr",
    "en": "PR"
   },
@@ -562,6 +722,11 @@
    "ns": "billingBanner",
    "key": "deepwiki",
    "en": "DeepWiki"
+  },
+  {
+   "ns": "billingBanner",
+   "key": "devinReview",
+   "en": "Devin Review"
   },
   {
    "ns": "bots",
@@ -710,6 +875,21 @@
   },
   {
    "ns": "bots",
+   "key": "templateAuthorCognition",
+   "en": "Cognition"
+  },
+  {
+   "ns": "bots",
+   "key": "templateExampleSecurityArchitect",
+   "en": "This week's review confirmed 3 shared root causes behind 19 open findings. The largest: 11 injection findings go through build_query in db/raw.py, which concatenates input. Moving its callers to the parameterized helper fixes all 11."
+  },
+  {
+   "ns": "bots",
+   "key": "templateExampleVulnZero",
+   "en": "I rated today's 14 new findings: 3 are real, 9 only touch test tooling and are dismissed with the evidence in their notes, and 2 went from high to low. The fix for the SQL injection in /search (PR #5012, 18 non-test lines) is with its code owner for review."
+  },
+  {
+   "ns": "bots",
    "key": "createNamePlaceholder",
    "en": "{{botName}}"
   },
@@ -775,7 +955,22 @@
   },
   {
    "ns": "bots",
+   "key": "prAuthorRosterNames",
+   "en": "{{names, list}}"
+  },
+  {
+   "ns": "bots",
+   "key": "prAuthorRosterMore",
+   "en": "{{names, list}} · +{{count}}"
+  },
+  {
+   "ns": "bots",
    "key": "settingsImessage",
+   "en": "iMessage"
+  },
+  {
+   "ns": "bots",
+   "key": "imessageExampleService",
    "en": "iMessage"
   },
   {
@@ -842,6 +1037,11 @@
    "ns": "bots",
    "key": "onboardingChecklist.progress",
    "en": "{{done}}/{{total}}"
+  },
+  {
+   "ns": "bots",
+   "key": "list.groupBot",
+   "en": "{{botName}}"
   },
   {
    "ns": "coach",
@@ -920,6 +1120,16 @@
   },
   {
    "ns": "incidentIo",
+   "key": "disconnectDescription",
+   "en": "Are you sure you want to disconnect Incident.io? Devin will stop receiving incident and alert events. Connecting again creates a new webhook URL, so the webhook endpoint in Incident.io must be set up again"
+  },
+  {
+   "ns": "incidentIo",
+   "key": "webhookSectionTitle",
+   "en": "Webhook"
+  },
+  {
+   "ns": "incidentIo",
    "key": "webhookUrlLabel",
    "en": "Webhook URL"
   },
@@ -932,6 +1142,11 @@
    "ns": "jiraCloud",
    "key": "kindLabel",
    "en": "Jira Cloud"
+  },
+  {
+   "ns": "jiraCloud",
+   "key": "enableDescription",
+   "en": "Let Devin link sessions to the issues of this Jira Cloud site, tag them by project and read the issue hierarchy. For this it uses the Jira service account when one is configured, then the Devin app when it is installed, otherwise the connected admin account. When asked about an issue, Devin reads it with the Jira account of the session's owner."
   },
   {
    "ns": "projectTracker",
@@ -970,6 +1185,11 @@
   },
   {
    "ns": "input",
+   "key": "mentionEditorGit",
+   "en": "Git"
+  },
+  {
+   "ns": "input",
    "key": "mentionBots",
    "en": "{{botNamePlural}}"
   },
@@ -989,19 +1209,64 @@
    "en": "Devin"
   },
   {
-   "ns": "jira",
-   "key": "agentLink.settings.attentionSite",
-   "en": "<strong>{{site}}</strong>: {{issues}}"
-  },
-  {
    "ns": "knowledge",
    "key": "manager.macroName",
    "en": "macro-name"
   },
   {
+   "ns": "linear",
+   "key": "mapping.descriptionMappingsEnvironment",
+   "en": "Sort where Devin sessions created from Linear should appear in Devin's web application. A team can also have an environment: its sessions run there for people who can use it. A ticket from anyone else starts no session."
+  },
+  {
    "ns": "microsoftTeams",
    "key": "channelIdPlaceholder",
    "en": "19:…@thread.tacv2"
+  },
+  {
+   "ns": "microsoftTeams",
+   "key": "previewFeaturesDescription",
+   "en": "Try new Microsoft Teams features before they're widely available. People in your organization need Teams public preview turned on to see them. <learnMoreLink>How to turn on public preview</learnMoreLink>"
+  },
+  {
+   "ns": "mcpMarketplace",
+   "key": "authHeaders.templatePlaceholder",
+   "en": "Bearer ${API_KEY}"
+  },
+  {
+   "ns": "mcpMarketplace",
+   "key": "writeOnlySecrets.namePlaceholder",
+   "en": "SECRET_NAME"
+  },
+  {
+   "ns": "mcpMarketplace",
+   "key": "writeOnlySecrets.configuredPlaceholder",
+   "en": "••••••••"
+  },
+  {
+   "ns": "mcpMarketplace",
+   "key": "pluginLinkedBodyNamed_one",
+   "en": "The {{plugins}} plugin uses this MCP server and owns its connection settings, which cannot be edited here; the remaining settings are yours to change, and you can still disable it or remove the installation."
+  },
+  {
+   "ns": "mcpMarketplace",
+   "key": "pluginLinkedBodyNamed_other",
+   "en": "The {{plugins}} plugins use this MCP server and own its connection settings, which cannot be edited here; the remaining settings are yours to change, and you can still disable it or remove the installation."
+  },
+  {
+   "ns": "mcpMarketplace",
+   "key": "oauthSetupRequiredBody",
+   "en": "This provider cannot create an OAuth client automatically. For API-key authentication, select Authorization header. Use “Bearer ${MCP_API_KEY}” as the value. Then add a write-only secret named “MCP_API_KEY” in the Secrets section. Alternatively, add a pre-registered OAuth client ID under Advanced."
+  },
+  {
+   "ns": "mcpMarketplace",
+   "key": "oauthCapabilityUnknownBody",
+   "en": "Devin could not verify automatic OAuth setup. Check the provider documentation. If the provider uses an API key, select Authorization header. Use “Bearer ${MCP_API_KEY}” as the value. Then add a write-only secret named “MCP_API_KEY” in the Secrets section. Alternatively, add a pre-registered OAuth client ID under Advanced."
+  },
+  {
+   "ns": "moreButton",
+   "key": "machineSizeSpec",
+   "en": "{{cpu}} vCPU · {{memory}} GB"
   },
   {
    "ns": "moreButton",
@@ -1012,6 +1277,11 @@
    "ns": "moreButton",
    "key": "gpuT4Memory",
    "en": "16 GB"
+  },
+  {
+   "ns": "notificationInbox",
+   "key": "server.teamsConnectionNeedsAttention.bodyNamed.automation_channel_lost",
+   "en": "{{name}} stopped receiving messages from its Microsoft Teams channel. Devin AI may have been removed from the team, the channel may have been deleted, or a Teams admin may have revoked Devin's channel permissions. Add Devin AI back to the team, or update the automation."
   },
   {
    "ns": "onboarding",
@@ -1050,6 +1320,11 @@
   },
   {
    "ns": "onboarding",
+   "key": "unifiedAddReposBody",
+   "en": "These are the repositories you have access to in GitHub or GitLab. Devin cannot work in them until you add them. To add a repository not in this list, search for it below. You can add more later and check your repository access in <repositoriesLink>Settings > Repositories</repositoriesLink>."
+  },
+  {
+   "ns": "onboarding",
    "key": "inviteTeamOverflowCount",
    "en": "+{{count}}"
   },
@@ -1057,6 +1332,11 @@
    "ns": "onboarding",
    "key": "startWebTitle",
    "en": "Devin Webapp"
+  },
+  {
+   "ns": "onboarding",
+   "key": "stepReviewTitle",
+   "en": "Devin Review"
   },
   {
    "ns": "oncall",
@@ -1105,6 +1385,26 @@
   },
   {
    "ns": "oncall",
+   "key": "sharingOrgNames",
+   "en": "{{names, list}}"
+  },
+  {
+   "ns": "oncall",
+   "key": "sharingMoreCount",
+   "en": "+{{count}}"
+  },
+  {
+   "ns": "oncall",
+   "key": "sharingSaveConfirmDefaultDescription",
+   "en": "Responders in each issue group can read and link issues across its organizations, including Default. Automation admins in participating organizations can access shared issues, including internal notes. Organizations added to Default later also share issues with its participants."
+  },
+  {
+   "ns": "oncall",
+   "key": "sharingSaveConfirmGroupsDescription",
+   "en": "Responders can read and link issues across organizations in a shared issue group. Default stays private. Automation admins in participating organizations can access shared issues, including internal notes."
+  },
+  {
+   "ns": "oncall",
    "key": "incidentSourceTeams",
    "en": "Microsoft Teams"
   },
@@ -1119,6 +1419,11 @@
    "en": "PagerDuty"
   },
   {
+   "ns": "oncall",
+   "key": "incidentSourceIncidentIo",
+   "en": "Incident.io"
+  },
+  {
    "ns": "persona",
    "key": "scoopTitle",
    "en": "Scoop Silicon Valley"
@@ -1130,8 +1435,18 @@
   },
   {
    "ns": "progress",
+   "key": "gpuRequestGpu",
+   "en": "GPU"
+  },
+  {
+   "ns": "progress",
    "key": "prNumberTitle",
    "en": "PR #{{number}}"
+  },
+  {
+   "ns": "progress",
+   "key": "devinReview",
+   "en": "Devin Review"
   },
   {
    "ns": "progress",
@@ -1170,6 +1485,11 @@
   },
   {
    "ns": "search",
+   "key": "exportQuestion",
+   "en": "Q{{number}}"
+  },
+  {
+   "ns": "search",
    "key": "aCUs_one",
    "en": "{{amount}} ACU"
   },
@@ -1199,6 +1519,11 @@
    "en": "F1: {{percent}}%"
   },
   {
+   "ns": "session",
+   "key": "keyAlt",
+   "en": "Alt"
+  },
+  {
    "ns": "sessionSharingPicker",
    "key": "userGroupsPicked",
    "en": "{{names, list}}"
@@ -1212,6 +1537,11 @@
    "ns": "sessionTabs",
    "key": "prSearchText",
    "en": "PR #{{number}} {{owner}}/{{repo}} {{title}}"
+  },
+  {
+   "ns": "sessionsList",
+   "key": "csv.devinId",
+   "en": "Devin ID"
   },
   {
    "ns": "rolePermissions",
@@ -1235,6 +1565,16 @@
   },
   {
    "ns": "settings",
+   "key": "reviewKnowledge.sourceOncall",
+   "en": "Devin Oncall"
+  },
+  {
+   "ns": "settings",
+   "key": "reviewKnowledge.records.pullRequest",
+   "en": "PR #{{number}}"
+  },
+  {
+   "ns": "settings",
    "key": "pages.azureDevops.webhook",
    "en": "Webhook"
   },
@@ -1252,6 +1592,11 @@
    "ns": "settings",
    "key": "pages.azureDevops.organizationNamePlaceholder",
    "en": "contoso"
+  },
+  {
+   "ns": "settings",
+   "key": "pages.azureDevops.entraTenantWithOrganizations",
+   "en": "{{tenantId}} ({{organizations, list}})"
   },
   {
    "ns": "settings",
@@ -1295,6 +1640,11 @@
   },
   {
    "ns": "settings",
+   "key": "devinModeFusion",
+   "en": "Fusion"
+  },
+  {
+   "ns": "settings",
    "key": "devinModeFusionFast",
    "en": "Fusion Fast"
   },
@@ -1315,43 +1665,8 @@
   },
   {
    "ns": "settings",
-   "key": "devinModeSwe2Flash",
-   "en": "SWE-2 Flash (Preview)"
-  },
-  {
-   "ns": "settings",
-   "key": "devinModeSwe2FlashMedium",
-   "en": "SWE-2 Flash Medium (Preview)"
-  },
-  {
-   "ns": "settings",
-   "key": "devinModeSwe2FlashHigh",
-   "en": "SWE-2 Flash High (Preview)"
-  },
-  {
-   "ns": "settings",
-   "key": "devinModeSwe2FlashMax",
-   "en": "SWE-2 Flash Max (Preview)"
-  },
-  {
-   "ns": "settings",
-   "key": "devinModeSwe2Lightning",
-   "en": "SWE-2 Lightning (Preview)"
-  },
-  {
-   "ns": "settings",
-   "key": "devinModeSwe2LightningMedium",
-   "en": "SWE-2 Lightning Medium (Preview)"
-  },
-  {
-   "ns": "settings",
-   "key": "devinModeSwe2LightningHigh",
-   "en": "SWE-2 Lightning High (Preview)"
-  },
-  {
-   "ns": "settings",
-   "key": "devinModeSwe2LightningMax",
-   "en": "SWE-2 Lightning Max (Preview)"
+   "key": "preferencePages.profile.devinReview",
+   "en": "Devin Review"
   },
   {
    "ns": "settings",
@@ -1415,6 +1730,11 @@
   },
   {
    "ns": "settings",
+   "key": "autoapproveManageToolsInfo",
+   "en": "Covers automations, knowledge, playbooks, schedules, MCP servers, personal plugins and skills, and other resources. Applies when you asked for or pre-approved the action or it is trivial. Otherwise Devin still asks for approval."
+  },
+  {
+   "ns": "settings",
    "key": "azureDevops",
    "en": "Azure DevOps"
   },
@@ -1435,6 +1755,11 @@
   },
   {
    "ns": "settings",
+   "key": "customizeMcpMarketplaceEnterpriseDescription",
+   "en": "This is the legacy MCP marketplace: pick a server to configure once for the whole enterprise — sessions in the organizations you target get it automatically. MCPs that come with a plugin are in the <pluginsLink>plugin marketplace</pluginsLink>."
+  },
+  {
+   "ns": "settings",
    "key": "deepwiki",
    "en": "DeepWiki"
   },
@@ -1445,8 +1770,23 @@
   },
   {
    "ns": "settings",
+   "key": "devinForCloud",
+   "en": "Devin for Cloud"
+  },
+  {
+   "ns": "settings",
+   "key": "devinReview",
+   "en": "Devin Review"
+  },
+  {
+   "ns": "settings",
    "key": "cyberVerificationAllowlistPlaceholder",
    "en": "name@example.com"
+  },
+  {
+   "ns": "settings",
+   "key": "fusion",
+   "en": "Fusion"
   },
   {
    "ns": "settings",
@@ -1486,7 +1826,7 @@
   {
    "ns": "settings",
    "key": "incidentIo",
-   "en": "incident.io"
+   "en": "Incident.io"
   },
   {
    "ns": "settings",
@@ -1497,6 +1837,16 @@
    "ns": "settings",
    "key": "jiraDataCenter",
    "en": "Jira Data Center"
+  },
+  {
+   "ns": "settings",
+   "key": "allowDevinApps",
+   "en": "Devin Apps"
+  },
+  {
+   "ns": "settings",
+   "key": "allowDevinAppsInfo",
+   "en": "Only signed-in members of your organization or enterprise can open an App; nothing is public. An App runs with the repositories and secrets of the Devin session that built it, and that session sleeps between visits."
   },
   {
    "ns": "settings",
@@ -1527,6 +1877,16 @@
    "ns": "settings",
    "key": "managedMcpUrl",
    "en": "URL"
+  },
+  {
+   "ns": "settings",
+   "key": "teamsAttachmentClassificationDescription_googleChat",
+   "en": "Devin reads the Microsoft sensitivity label embedded in Office and PDF files uploaded to Google Chat. Files with an allowed label are shared with Devin, files with a blocked label are rejected, and files without a known label wait until the sender picks a level, or are blocked when no level is allowed. Files linked from Google Drive are passed as links without a check, and Google Drive labels are not read. The same levels apply to Microsoft Teams and to files Devin reads with the Microsoft 365 Files MCP."
+  },
+  {
+   "ns": "settings",
+   "key": "teamsAttachmentClassificationLevelDialogDescription_googleChat",
+   "en": "Devin reads the Microsoft sensitivity label embedded in Office and PDF files uploaded to Google Chat. Files with an allowed level are shared with Devin, files with a blocked level are rejected, and files with an unknown label or no label wait for the sender to pick a level, or are blocked when no level is allowed."
   },
   {
    "ns": "settings",
@@ -1575,8 +1935,23 @@
   },
   {
    "ns": "settings",
+   "key": "mergeManagerApprover.devin_review.label",
+   "en": "Devin Review"
+  },
+  {
+   "ns": "settings",
+   "key": "mergeManagerMaxRisk.option",
+   "en": "{{level}} ({{rank}}/{{of}})"
+  },
+  {
+   "ns": "settings",
    "key": "reviewers.runPullRequestNumber",
    "en": "#{{number}}"
+  },
+  {
+   "ns": "settings",
+   "key": "reviewers.knowledgeOncall",
+   "en": "Devin Oncall"
   },
   {
    "ns": "settings",
@@ -1670,6 +2045,16 @@
   },
   {
    "ns": "settings",
+   "key": "browserTabDevinPreviews",
+   "en": "Devin Previews"
+  },
+  {
+   "ns": "settings",
+   "key": "browserTabLocalhost",
+   "en": "localhost"
+  },
+  {
+   "ns": "settings",
    "key": "marketplaceGalleryUrlPlaceholder",
    "en": "https://marketplace.example.com/vscode/gallery"
   },
@@ -1710,11 +2095,6 @@
   },
   {
    "ns": "settings",
-   "key": "machineCatalogPage.tierXXXLarge",
-   "en": "XXXL"
-  },
-  {
-   "ns": "settings",
    "key": "machineCatalogPage.diskSize",
    "en": "{{size}} GB"
   },
@@ -1722,11 +2102,6 @@
    "ns": "settings",
    "key": "machineCatalogPage.memorySize",
    "en": "{{size}} GB RAM"
-  },
-  {
-   "ns": "settings",
-   "key": "machineCatalogPage.memoryAmount",
-   "en": "{{size}} GB"
   },
   {
    "ns": "settings",
@@ -1800,8 +2175,23 @@
   },
   {
    "ns": "settings",
+   "key": "repoConnectInstructionsUrlInfo",
+   "en": "Linked from \"Who can connect it?\" and the message it drafts. Without it, members only see that an owner or maintainer must connect it. {repo}, {url} and {host} in the link are replaced with the repository."
+  },
+  {
+   "ns": "settings",
    "key": "onboardingUnitDollars",
    "en": "USD"
+  },
+  {
+   "ns": "settings",
+   "key": "googleChat",
+   "en": "Google Chat"
+  },
+  {
+   "ns": "settings",
+   "key": "securityProfileGoogleChatSettings",
+   "en": "Google Chat"
   },
   {
    "ns": "settingsHub",
@@ -1865,6 +2255,11 @@
   },
   {
    "ns": "sidebar",
+   "key": "origins.googleChat",
+   "en": "Google Chat"
+  },
+  {
+   "ns": "sidebar",
    "key": "origins.cli",
    "en": "CLI"
   },
@@ -1914,6 +2309,11 @@
    "en": "Windows"
   },
   {
+   "ns": "sidebar",
+   "key": "botSpaces.spaceWithAttention",
+   "en": "{{space}} ({{status}})"
+  },
+  {
    "ns": "transcript",
    "key": "subdevin",
    "en": "Devin"
@@ -1932,6 +2332,11 @@
    "ns": "transcript",
    "key": "devin",
    "en": "Devin"
+  },
+  {
+   "ns": "transcript",
+   "key": "devinReview",
+   "en": "Devin Review"
   },
   {
    "ns": "transcript",
@@ -1965,8 +2370,8 @@
   },
   {
    "ns": "transcript",
-   "key": "grantPluginContents",
-   "en": "{{name}} · {{contents}}"
+   "key": "grantTargetRow",
+   "en": "{{name}} · {{detail}}"
   },
   {
    "ns": "transcript",
@@ -2016,7 +2421,7 @@
   {
    "ns": "homeCustomization",
    "key": "zoomValue",
-   "en": "{{value}}×"
+   "en": "{{value}}x"
   },
   {
    "ns": "homeWidgets",
@@ -2034,14 +2439,24 @@
    "en": "DeepWiki"
   },
   {
-   "ns": "wiki",
-   "key": "pageTitle",
-   "en": "Wiki — {{title}}"
+   "ns": "securityOverviewV2",
+   "key": "daysShort",
+   "en": "{{formattedCount}}d"
+  },
+  {
+   "ns": "securityOverviewV2",
+   "key": "scanner.devin",
+   "en": "Devin"
   },
   {
    "ns": "securityFindings",
    "key": "chatWindow.windowTitle",
    "en": "Devin Chat"
+  },
+  {
+   "ns": "securityFindings",
+   "key": "scanOption",
+   "en": "{{repo}} · {{date}}"
   },
   {
    "ns": "securityRedTeaming",
@@ -2060,48 +2475,23 @@
   },
   {
    "ns": "securityRedTeaming",
-   "key": "models.mythos51High",
-   "en": "Mythos 5.1 High"
+   "key": "fusionLabel",
+   "en": "Fusion"
   },
   {
    "ns": "securityRedTeaming",
-   "key": "models.mythos51Low",
-   "en": "Mythos 5.1 Low"
+   "key": "attackSurface.services",
+   "en": "{{names, list(style: narrow)}}"
   },
   {
    "ns": "securityRedTeaming",
-   "key": "models.mythos51Max",
-   "en": "Mythos 5.1 Max"
+   "key": "attackSurface.moreServices",
+   "en": "{{names, list(style: narrow)}} +{{formattedCount}}"
   },
   {
    "ns": "securityRedTeaming",
-   "key": "models.mythos51Medium",
-   "en": "Mythos 5.1 Medium"
-  },
-  {
-   "ns": "securityRedTeaming",
-   "key": "models.mythos51XHigh",
-   "en": "Mythos 5.1 XHigh"
-  },
-  {
-   "ns": "securityRedTeaming",
-   "key": "models.mythos52High",
-   "en": "Mythos 5.2 High"
-  },
-  {
-   "ns": "securityRedTeaming",
-   "key": "models.mythos52Low",
-   "en": "Mythos 5.2 Low"
-  },
-  {
-   "ns": "securityRedTeaming",
-   "key": "models.mythos52Max",
-   "en": "Mythos 5.2 Max"
-  },
-  {
-   "ns": "securityRedTeaming",
-   "key": "models.mythos52Medium",
-   "en": "Mythos 5.2 Medium"
+   "key": "attackSurface.morePorts",
+   "en": "{{ports}} +{{formattedCount}}"
   },
   {
    "ns": "securityRedTeaming",
@@ -2120,13 +2510,33 @@
   },
   {
    "ns": "securityRedTeaming",
+   "key": "accessGraph.exposesList",
+   "en": "{{exposures, list}}"
+  },
+  {
+   "ns": "securityRedTeaming",
+   "key": "activity.score",
+   "en": "{{question}} {{probability}}"
+  },
+  {
+   "ns": "securityRedTeaming",
    "key": "live.agentDetail",
    "en": "{{state}} · {{endpoints}}"
   },
   {
    "ns": "securityRedTeaming",
+   "key": "report.methodologyBody",
+   "en": "Testing: Devin exercised the application as an external attacker and, where credentials were provided, as each of those user roles, covering authentication and session handling, access control, injection, server-side request forgery, business logic and sensitive data exposure, aligned with the OWASP Web Security Testing Guide.\nValidation: each candidate issue was reproduced against the live target before it was reported. Unconfirmed issues were dismissed and are not included.\nReporting: findings are rated by impact and exploitability. Secrets observed during testing are redacted."
+  },
+  {
+   "ns": "securityRedTeaming",
    "key": "report.colId",
    "en": "ID"
+  },
+  {
+   "ns": "securityRedTeaming",
+   "key": "moreCount",
+   "en": "+{{count}}"
   },
   {
    "ns": "securitySidebar",
@@ -2142,6 +2552,11 @@
    "ns": "securityPrReview",
    "key": "pullRequestNumber",
    "en": "#{{number}}"
+  },
+  {
+   "ns": "securityPrReview",
+   "key": "repoList",
+   "en": "{{names, list}}"
   },
   {
    "ns": "scanConnections",
@@ -2215,6 +2630,11 @@
   },
   {
    "ns": "scanConnections",
+   "key": "hackerone",
+   "en": "HackerOne"
+  },
+  {
+   "ns": "scanConnections",
    "key": "vanta",
    "en": "Vanta"
   },
@@ -2242,6 +2662,16 @@
    "ns": "worklog",
    "key": "cloudSetupSecretName",
    "en": "SECRET_NAME"
+  },
+  {
+   "ns": "worklog",
+   "key": "cloudSetupTypeMcp",
+   "en": "MCP"
+  },
+  {
+   "ns": "worklog",
+   "key": "cloudSetupTypeUsed",
+   "en": "{{type}} · {{used}}"
   },
   {
    "ns": "worklog",
@@ -2295,6 +2725,41 @@
   },
   {
    "ns": "workspace",
+   "key": "simulator.statusError",
+   "en": "{{error}}"
+  },
+  {
+   "ns": "workspace",
+   "key": "simulator.diagnostics.codec",
+   "en": "H.264"
+  },
+  {
+   "ns": "workspace",
+   "key": "simulator.diagnostics.frameRateValue",
+   "en": "{{fps}} FPS"
+  },
+  {
+   "ns": "workspace",
+   "key": "simulator.diagnostics.bitrateValue",
+   "en": "{{bitrate}} Mbps"
+  },
+  {
+   "ns": "workspace",
+   "key": "simulator.diagnostics.frameSizeValue",
+   "en": "{{size}} KB"
+  },
+  {
+   "ns": "workspace",
+   "key": "simulator.diagnostics.uptimeValue",
+   "en": "{{seconds}} s"
+  },
+  {
+   "ns": "workspace",
+   "key": "simulator.diagnostics.streamRate",
+   "en": "{{fps}} FPS · {{bitrate}} Mbps"
+  },
+  {
+   "ns": "workspace",
    "key": "browserPreview.designColorChroma",
    "en": "Chroma"
   },
@@ -2339,6 +2804,26 @@
    "en": "Devin"
   },
   {
+   "ns": "accessMirroring",
+   "key": "offDescription",
+   "en": "Access Mirroring is off. When it's on, each developer gets the repositories they already have in GitHub or GitLab once they link their account. Devin only reads members, teams and roles, and never changes permissions there. Developers use these repositories in <standaloneLink>standalone environments</standaloneLink>. <docsLink>Learn more about Access Mirroring</docsLink>"
+  },
+  {
+   "ns": "adminSessionSpawner",
+   "key": "labelWithName",
+   "en": "{{kind}} · {{name}}"
+  },
+  {
+   "ns": "adminSessionSpawner",
+   "key": "kind.bot",
+   "en": "{{botName}}"
+  },
+  {
+   "ns": "adminSessionSpawner",
+   "key": "kind.api",
+   "en": "API"
+  },
+  {
    "ns": "adminPlgGitlab",
    "key": "tab",
    "en": "GitLab"
@@ -2370,8 +2855,18 @@
   },
   {
    "ns": "usageAnalytics",
+   "key": "review.title",
+   "en": "Devin Review"
+  },
+  {
+   "ns": "usageAnalytics",
    "key": "review.perPr",
    "en": "{{perPrValue}} / PR"
+  },
+  {
+   "ns": "localSettings",
+   "key": "sections.devinLocal",
+   "en": "Devin Local"
   },
   {
    "ns": "localSettings",
@@ -2382,6 +2877,21 @@
    "ns": "localSettings",
    "key": "models.fields.api",
    "en": "API"
+  },
+  {
+   "ns": "composerMachinePicker",
+   "key": "machineWithGpu",
+   "en": "{{machine}} · {{gpu}}"
+  },
+  {
+   "ns": "composerMachinePicker",
+   "key": "machineWithSize",
+   "en": "{{machine}} · {{size}}"
+  },
+  {
+   "ns": "composerMachinePicker",
+   "key": "gpuT4Short",
+   "en": "T4"
   },
   {
    "ns": "environmentPicker",
@@ -2510,11 +3020,16 @@
   },
   {
    "ns": "scanRuns",
+   "key": "promoAlsoCharged",
+   "en": "+ {{acus}}"
+  },
+  {
+   "ns": "scanRuns",
    "key": "createdByApi",
    "en": "API"
   },
   {
-   "ns": "federalDownloads",
+   "ns": "cellDownloads",
    "key": "cliHeading",
    "en": "Devin CLI"
   },
@@ -2532,6 +3047,41 @@
    "ns": "privacyChoices",
    "key": "blockedGoogleAnalytics",
    "en": "Google Analytics"
+  },
+  {
+   "ns": "welcomeAdvanced",
+   "key": "prompts.migrationDescription",
+   "en": "Help me run a migration across my codebase. Ask me what I want to migrate (e.g. framework version, API, database ORM, library), which repo, and any constraints. Then research the migration approach — check official upgrade guides online and scan the codebase to understand current usage patterns. Figure out how to verify correctness (tests, build, linting). Once we've agreed on the plan, find all files that need changes and start a session for each one (10 at a time) to apply the migration."
+  },
+  {
+   "ns": "welcomeAdvanced",
+   "key": "prompts.auditDescription",
+   "en": "Run a security and dependency audit across our codebase. Spin up one session per service or package (10 at a time) to check for vulnerabilities, outdated deps, and license issues, then compile the results into a single report."
+  },
+  {
+   "ns": "welcomeAdvanced",
+   "key": "prompts.flagsDescription",
+   "en": "Set up a weekly schedule that scans the codebase for feature flags that have been fully rolled out for a while or have been sitting in the code long enough to be removed. Ask me which repo to scan and how to identify our feature flags (naming convention, config system, etc.), then create the schedule."
+  },
+  {
+   "ns": "welcomeAdvanced",
+   "key": "prompts.designSystemDescription",
+   "en": "Create a daily schedule that reviews code changes from the past day and identifies design system violations. Ask me about our design system — which component library we use, what patterns to enforce, and where to post the summary."
+  },
+  {
+   "ns": "welcomeAdvanced",
+   "key": "prompts.improvePlaybookDescription",
+   "en": "Help me improve a playbook based on how it's been performing. Ask me which playbook to improve, or list my playbooks so I can pick one. Then find recent sessions that used it, analyze what went well and what didn't, and suggest concrete improvements."
+  },
+  {
+   "ns": "welcomeAdvanced",
+   "key": "prompts.knowledgePatternsDescription",
+   "en": "Investigate our codebase and documentation to identify key patterns, conventions, and architectural decisions that aren't captured in knowledge yet. Create entries for the most impactful ones and ask me to review before saving."
+  },
+  {
+   "ns": "welcomeAdvanced",
+   "key": "prompts.orgUsageDescription",
+   "en": "Analyze recent sessions across my org and summarize what people are using Devin for — common task types, repos, playbooks, and tools. Identify underused capabilities and attach a report with recommendations."
   },
   {
    "ns": "internalBots",
@@ -2574,6 +3124,11 @@
    "en": "my-workspace"
   },
   {
+   "ns": "skillsCoach",
+   "key": "card.findingNames",
+   "en": "{{names, list(type: unit)}}"
+  },
+  {
    "ns": "ds",
    "key": "attachment.sizeBytes",
    "en": "{{size}} B"
@@ -2587,6 +3142,11 @@
    "ns": "ds",
    "key": "attachment.sizeMegabytes",
    "en": "{{size}} MB"
+  },
+  {
+   "ns": "ds",
+   "key": "secrets.namePlaceholder",
+   "en": "EXAMPLE_API_KEY"
   },
   {
    "ns": "settingsPages",
@@ -2646,7 +3206,7 @@
   {
    "ns": "settingsPages",
    "key": "itemDefs.incidentIo",
-   "en": "incident.io"
+   "en": "Incident.io"
   },
   {
    "ns": "settingsPages",
@@ -2660,6 +3220,11 @@
   },
   {
    "ns": "securityConfigure",
+   "key": "contentsSummary",
+   "en": "{{parts, list(type: unit; style: short)}}"
+  },
+  {
+   "ns": "securityConfigure",
    "key": "scanPathsPlaceholder",
    "en": "services/api, web"
   },
@@ -2667,6 +3232,31 @@
    "ns": "securityConfigure",
    "key": "excludeGlobsPlaceholder",
    "en": "**/test/**, vendor/**"
+  },
+  {
+   "ns": "privacy",
+   "key": "cookieConsent.bodyProviders",
+   "en": "We use service providers that work on our behalf, like Datadog. See our <cookieNoticeLink>Cookie Notice</cookieNoticeLink> for details. Devin works the same whether you say yes or no, and you can change your choice anytime in Cookie settings. <privacyNoticeLink>EU Privacy Notice</privacyNoticeLink>"
+  },
+  {
+   "ns": "privacy",
+   "key": "cookieConsent.notice.howWeAsk",
+   "en": "Analytics and session recording are off unless you turn them on. We use them only with your consent. Devin works the same either way. You can change your choice or withdraw anytime in Cookie settings, found in your account menu, on our privacy page, on the sign-in page, and on this page. Withdrawing stops future collection and deletes the analytics ID from your browser. We ask again after 6 months or when this notice changes. Session recording isn't used on enterprise sites, and enterprise users don't get an analytics ID."
+  },
+  {
+   "ns": "privacy",
+   "key": "cookieConsent.notice.recipients",
+   "en": "Datadog, Inc. (USA) processes analytics and session recording data for us as our service provider, using its EU data center. Where this data is stored or accessed outside the EEA, it's protected by the European Commission's Standard Contractual Clauses, with the Swiss and UK addenda where they apply. You can request a copy at {{privacyEmail}}."
+  },
+  {
+   "ns": "privacy",
+   "key": "cookieConsent.notice.whoWeAre",
+   "en": "Cognition AI Labs Ireland Limited, 70 Sir John Rogerson's Quay, Dublin 2, Dublin, D02 R296, Ireland. Questions: {{privacyEmail}}. Our <privacyPolicyLink>EU Privacy Notice</privacyPolicyLink> explains your rights."
+  },
+  {
+   "ns": "privacy",
+   "key": "cookieConsent.inventory.types.cookie",
+   "en": "Cookie"
   }
  ]
 }
