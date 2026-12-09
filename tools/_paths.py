@@ -7,10 +7,11 @@ _paths.py — 仓库内所有工具的公共路径解析
 所以这里的「插件」与「仓库」是同一个东西。
 
 Devin 安装位置按常规顺序探测，可用环境变量覆盖：
-    DEVIN_INSTALL   例如 D:\Apps\Devin
-    DEVIN_HOME      例如 %USERPROFILE%\.devin
+    DEVIN_INSTALL   Windows 例如 D:\Apps\Devin；macOS 例如 /Applications/Devin.app/Contents
+    DEVIN_HOME      例如 %USERPROFILE%\.devin 或 ~/.devin
 """
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))     # <repo>/tools
 ROOT = os.path.dirname(HERE)                          # <repo>
@@ -35,7 +36,23 @@ BACKUP_ROOT = os.path.join(DEVIN_HOME, "devin-zh-backups")
 
 
 def find_devin_install():
-    """返回 Devin 安装根目录（含 Devin.exe），找不到返回 None。"""
+    """返回 Devin 安装根目录，找不到返回 None。
+
+    Windows 根目录含 Devin.exe；macOS 返回 <Devin.app>/Contents（含 Resources/app）。
+    """
+    if sys.platform == "darwin":
+        cands = [
+            os.environ.get("DEVIN_INSTALL"),
+            "/Applications/Devin.app",
+            os.path.expanduser("~/Applications/Devin.app"),
+        ]
+        for c in cands:
+            if not c:
+                continue
+            inst = os.path.join(c, "Contents") if c.rstrip("/").endswith(".app") else c
+            if os.path.exists(os.path.join(inst, "Resources", "app", "product.json")):
+                return inst
+        return None
     cands = [
         os.environ.get("DEVIN_INSTALL"),
         os.path.join(_LOCALAPPDATA, "Programs", "Devin"),
@@ -45,6 +62,12 @@ def find_devin_install():
         if c and os.path.exists(os.path.join(c, "Devin.exe")):
             return c
     return None
+
+
+def devin_app(inst):
+    """安装根 -> resources/app（macOS 目录名首字母大写）。"""
+    mac = os.path.join(inst, "Resources", "app")
+    return mac if os.path.exists(mac) else os.path.join(inst, "resources", "app")
 
 
 def find_langpack():
@@ -60,11 +83,17 @@ def find_langpack():
 
 
 DEVIN_INSTALL = find_devin_install()
-DEVIN_APP = os.path.join(DEVIN_INSTALL, "resources", "app") if DEVIN_INSTALL else None
+DEVIN_APP = devin_app(DEVIN_INSTALL) if DEVIN_INSTALL else None
 LANGPACK = find_langpack()
 
 # 语言包清单（VS Code 的语言包缓存索引）
-APPDATA = os.environ.get("APPDATA") or os.path.expanduser("~/AppData/Roaming")
+if sys.platform == "darwin":
+    APPDATA = os.environ.get("APPDATA") or os.path.expanduser("~/Library/Application Support")
+else:
+    APPDATA = os.environ.get("APPDATA") or os.path.expanduser("~/AppData/Roaming")
 LANGPACKS_JSON = os.path.join(APPDATA, "devin", "languagepacks.json")
 
-CLI = os.path.join(DEVIN_INSTALL, "bin", "devin-desktop.cmd") if DEVIN_INSTALL else None
+if DEVIN_INSTALL and sys.platform == "darwin":
+    CLI = os.path.join(DEVIN_APP, "bin", "devin-desktop")
+else:
+    CLI = os.path.join(DEVIN_INSTALL, "bin", "devin-desktop.cmd") if DEVIN_INSTALL else None

@@ -1,13 +1,13 @@
 {
- "devinDir": "C:\\Users\\27837\\AppData\\Local\\Programs\\Devin\\resources\\app",
- "langpackDir": "C:\\Users\\27837\\.devin\\extensions\\ms-ceintl.vscode-language-pack-zh-hans-1.131.0-universal",
+ "devinDir": "/Applications/Devin.app/Contents/Resources/app",
+ "langpackDir": "/Users/mac/.devin/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.0-universal",
  "langpackVersion": "1.131.0",
- "nlsPairs": 0,
- "nlsFiles": 0,
- "nlsTotal": 27398,
- "uiDict": 12385,
- "webappDict": 28887,
- "webappI18n": 32195,
- "extFields": 230,
- "extZh": 230
+ "nlsPairs": 6864,
+ "nlsFiles": 759,
+ "nlsTotal": 27486,
+ "uiDict": 12592,
+ "webappDict": 31656,
+ "webappI18n": 34686,
+ "extFields": 158,
+ "extZh": 158
 }

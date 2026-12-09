@@ -10,11 +10,18 @@ function rd(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 }
 
-test('file-sharing settings keep Devin Cloud in the built-in extension pack', () => {
+test('built-in extension pack never translates the Devin Cloud product name', () => {
+  // 3.16.16 删掉了 devin.acp.shareUserEdits 设置，所以不能写死那一个 key：
+  // 改为对整个内置扩展贡献点表断言——凡是英文里出现 Devin Cloud 的，中文必须原样保留。
   const zh = rd('assets/ext-manifest.zh.json');
-  const key = 'windsurf.contributes.configuration.properties.devin.acp.shareUserEdits.description';
-  assert.match(zh[key], /Devin Cloud/);
-  assert.doesNotMatch(zh[key], /Devin 云会话/);
+  const en = rd('assets/ext-manifest.en.json');
+  const keys = Object.keys(en).filter((k) => /Devin Cloud/.test(en[k]));
+  for (const k of keys) {
+    assert.match(zh[k] || '', /Devin Cloud/, k + ' 必须保留 Devin Cloud');
+  }
+  for (const [k, v] of Object.entries(zh)) {
+    assert.doesNotMatch(v, /Devin 云会话/, k + ' 不应把 Devin Cloud 译成「Devin 云会话」');
+  }
 });
 
 test('account and billing keep Pro untranslated like Max and Teams', () => {

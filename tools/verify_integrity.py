@@ -137,8 +137,10 @@ if LP:
 P("\n## 4. Agent UI（webapp-host）与 DOM 层\n")
 chunk = None
 if os.path.isdir(WEBAPP_DIR):
-    # 3.11 前缀 entry-host-…；3.14 前缀 chunk-entry-host-…（双前缀都认）。
-    _prefixes = ("entry-host-editor-mode-menu", "chunk-entry-host-editor-mode-menu")
+    # 3.11 前缀 entry-host-…；3.14 前缀 chunk-entry-host-editor-mode-menu-…；
+    # 3.16.16 前缀 chunk-entry-host-standalone-…（三种都认）。
+    _prefixes = ("entry-host-editor-mode-menu", "chunk-entry-host-editor-mode-menu",
+                 "chunk-entry-host-standalone")
     for f in sorted(os.listdir(WEBAPP_DIR)):
         if not f.startswith(_prefixes):
             continue
@@ -150,9 +152,9 @@ if os.path.isdir(WEBAPP_DIR):
 P("- webapp i18next 载荷 : %s" % (("✅ `%s`" % os.path.basename(chunk)) if chunk else "❌ 未注入"))
 if chunk:
     s = open(chunk, "r", encoding="utf-8", errors="ignore").read()
-    P("  - 使用 Devin 自带的 `addResourceBundle(\"en\",\"translation\",…)` : %s"
-      % ("✅" if 'addResourceBundle("en","translation"' in s else "❌"))
-    P("  - 原始初始化锚点保留 : %s" % ("✅" if "Mt.isInitialized||Eu()" in s else "❌"))
+    _guards = ("Mt.isInitialized||Eu()", "at.isInitialized||Jd()", "ut.isInitialized||Mf()")
+    _guard = next((g for g in _guards if g in s), None)
+    P("  - 原始初始化锚点保留 : %s" % ("✅ `%s`" % _guard if _guard else "❌"))
     P("  - 载荷份数（应为 1） : %d" % s.count("/*devin-zh*/"))
 
 wa = rd(os.path.join(_PLUGIN, "assets", "webapp-i18n.json"))

@@ -321,3 +321,31 @@ test('legacy basename-only backups are not used for automatic rollback', async (
   assert.equal(ext.executions.length, 0);
   assert.ok(ext.messages.some((message) => message.includes('vsix-*')));
 });
+
+// ── Devin 3.16.16（VS Code 1.141.2）形态：i18n 入口搬到 chunk-entry-host-standalone-*，
+//    守卫变成 ut.isInitialized||Mf()，英文资源根从 mu 换成 Zu。
+test('3.16.16 chunk shape: payload merges into Zu and stays idempotent', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'devin-zh-316-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const inst = path.join(root, 'Devin.app/Contents');
+  const app = path.join(inst, 'Resources', 'app');
+  const home = path.join(root, 'home');
+  const chunk = path.join(app, 'out/vs/workbench/devin-webapp-host/assets/chunk-entry-host-standalone-test.js');
+  write(path.join(app, 'product.json'), { version: 'test', checksums: {} });
+  write(chunk, 'var Zu={settings:{a:`A`}};var ut={isInitialized:false};'
+    + 'function Mf(){let t={en:{translation:Zu}};return ut.use(Xd).init({resources:t,lng:`en`}),ut}'
+    + 'function pV(){ut.isInitialized||Mf()}');
+  const ext = loadExtension({
+    platform: 'darwin', env: { DEVIN_INSTALL: inst, DEVIN_HOME: home }, pathModule: path,
+  });
+  const activate = () => ext.activate({ extensionPath: ROOT, subscriptions: [], globalState: ext.globalState });
+  activate();
+  const patched = fs.readFileSync(chunk, 'utf8');
+  assert.equal(patched.split('/*devin-zh*/').length, 2);
+  assert.ok(patched.includes('Zu&&('), 'payload must guard on the 3.16.16 resource root');
+  assert.ok(!patched.includes('mu.'), 'payload must not reference the retired 3.11/3.14 root');
+  assert.ok(patched.indexOf('/*devin-zh*/') < patched.indexOf('ut.isInitialized||Mf()'),
+    'payload must be injected before the init guard');
+  activate();
+  assert.equal(fs.readFileSync(chunk, 'utf8'), patched, 'second activation must be a no-op');
+});

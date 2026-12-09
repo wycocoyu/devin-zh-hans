@@ -20,9 +20,20 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
 const ROOT = path.resolve(__dirname, '..');
 const APP = (() => {
+  if (process.platform === 'darwin') {
+    const c = [process.env.DEVIN_INSTALL, '/Applications/Devin.app/Contents',
+      path.join(os.homedir(), 'Applications', 'Devin.app', 'Contents')];
+    for (const p of c) {
+      if (!p) continue;
+      const inst = p.endsWith('.app') ? path.join(p, 'Contents') : p;
+      if (fs.existsSync(path.join(inst, 'Resources', 'app', 'product.json'))) return inst;
+    }
+    return null;
+  }
   const c = [process.env.DEVIN_INSTALL,
     path.join(process.env.LOCALAPPDATA || '', 'Programs', 'Devin'), 'C:\\Program Files\\Devin'];
   for (const p of c) if (p && fs.existsSync(path.join(p, 'Devin.exe'))) return p;
@@ -30,15 +41,19 @@ const APP = (() => {
 })();
 if (!APP) { console.error('✗ 未找到 Devin 安装'); process.exit(1); }
 
-const DIR = path.join(APP, 'resources', 'app', 'out', 'vs', 'workbench', 'devin-webapp-host', 'assets');
+const RES = process.platform === 'darwin' ? 'Resources' : 'resources';
+const DIR = path.join(APP, RES, 'app', 'out', 'vs', 'workbench', 'devin-webapp-host', 'assets');
 
 let chunk = null;
-// 3.11 chunk 名以 entry-host-… 开头；3.14 变为 chunk-entry-host-…。
-// 守卫形态：3.11 是 Mt.isInitialized||Eu()；3.14 是 at.isInitialized||Jd()（资源根 mu 未变）。
-const GUARDS = ['Mt.isInitialized||Eu()', 'at.isInitialized||Jd()'];
+// 3.11 chunk 名以 entry-host-… 开头；3.14 变为 chunk-entry-host-editor-mode-menu-…；
+// 3.16.16（VS Code 1.141.2）拆成 chunk-entry-host-standalone-…。
+// 守卫形态：3.11 是 Mt.isInitialized||Eu()；3.14 是 at.isInitialized||Jd()；
+// 3.16.16 是 ut.isInitialized||Mf()（资源根由 mu 变为 Zu）。
+const GUARDS = ['Mt.isInitialized||Eu()', 'at.isInitialized||Jd()', 'ut.isInitialized||Mf()'];
+const PREFIXES = ['entry-host-editor-mode-menu', 'chunk-entry-host-editor-mode-menu',
+  'chunk-entry-host-standalone'];
 for (const f of fs.readdirSync(DIR)) {
-  if (!(f.startsWith('entry-host-editor-mode-menu')
-    || f.startsWith('chunk-entry-host-editor-mode-menu')) || !f.endsWith('.js')) continue;
+  if (!PREFIXES.some((p) => f.startsWith(p)) || !f.endsWith('.js')) continue;
   const p = path.join(DIR, f);
   const src = fs.readFileSync(p, 'utf8');
   if (GUARDS.some((g) => src.includes(g))) { chunk = p; break; }

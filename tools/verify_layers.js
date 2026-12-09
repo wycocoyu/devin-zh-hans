@@ -94,11 +94,12 @@ function buildSandbox() {
     const d = path.join(dstApp, rel);
     if (!fs.existsSync(s)) continue;
     if (fs.statSync(s).isDirectory()) {
-      // webapp-host/assets 有 91 MB，只复制 i18n 入口 chunk（两种前缀都匹配）
+      // webapp-host/assets 有 91 MB，只复制 i18n 入口 chunk（三种前缀都匹配）
       fs.mkdirSync(d, { recursive: true });
       for (const f of fs.readdirSync(s)) {
         if (f.startsWith('entry-host-editor-mode-menu')
-          || f.startsWith('chunk-entry-host-editor-mode-menu')) {
+          || f.startsWith('chunk-entry-host-editor-mode-menu')
+          || f.startsWith('chunk-entry-host-standalone')) {
           fs.copyFileSync(path.join(s, f), path.join(d, f));
         }
       }
@@ -127,9 +128,10 @@ function buildSandbox() {
     const dir = path.join(dstApp, 'out/vs/workbench/devin-webapp-host/assets');
     for (const f of fs.readdirSync(dir)) {
       if (!f.startsWith('entry-host-editor-mode-menu')
-        && !f.startsWith('chunk-entry-host-editor-mode-menu')) continue;
-      // 两种守卫形态：3.11 用 Mt/Eu，3.14 用 at/Jd
-      const anchors = ['Mt.isInitialized||Eu()', 'at.isInitialized||Jd()'];
+        && !f.startsWith('chunk-entry-host-editor-mode-menu')
+        && !f.startsWith('chunk-entry-host-standalone')) continue;
+      // 三种守卫形态：3.11 用 Mt/Eu，3.14 用 at/Jd，3.16.16 用 ut/Mf
+      const anchors = ['Mt.isInitialized||Eu()', 'at.isInitialized||Jd()', 'ut.isInitialized||Mf()'];
       const raw = fs.readFileSync(path.join(dir, f), 'utf8');
       const anchor = anchors.find((x) => raw.includes(x));
       if (!anchor) throw new Error('测试 chunk 缺少注入锚点');
@@ -290,10 +292,13 @@ setTimeout(() => {
   ok(nExt === FAMILY.length, '扩展覆盖 ' + nExt + '/' + FAMILY.length + '，占位符合计 ' + nZh);
 
   // 3) webapp i18next
-  // 3.11 chunk 名以 entry-host-… 开头；3.14 变为 chunk-entry-host-…。两种前缀都扫。
-  const HOST_PREFIXES = ['entry-host-editor-mode-menu', 'chunk-entry-host-editor-mode-menu'];
-  // 3.11 守卫 Mt.isInitialized||Eu()；3.14 为 at.isInitialized||Jd()（资源根 mu 未变）。
-  const GUARDS = ['Mt.isInitialized||Eu()', 'at.isInitialized||Jd()'];
+  // 3.11 chunk 名以 entry-host-… 开头；3.14 变为 chunk-entry-host-editor-mode-menu-…；
+  // 3.16.16 拆成 chunk-entry-host-standalone-…。三种前缀都扫。
+  const HOST_PREFIXES = ['entry-host-editor-mode-menu', 'chunk-entry-host-editor-mode-menu',
+    'chunk-entry-host-standalone'];
+  // 守卫：3.11 Mt/Eu；3.14 at/Jd；3.16.16 ut/Mf。资源根 3.16.16 起由 mu 换成 Zu。
+  const GUARDS = ['Mt.isInitialized||Eu()', 'at.isInitialized||Jd()', 'ut.isInitialized||Mf()'];
+  const ROOTS = { 'Mt.isInitialized||Eu()': 'mu', 'at.isInitialized||Jd()': 'mu', 'ut.isInitialized||Mf()': 'Zu' };
   const wdir = path.join(APP, 'out', 'vs', 'workbench', 'devin-webapp-host', 'assets');
   let chunk = null;
   if (fs.existsSync(wdir)) {
@@ -311,20 +316,22 @@ setTimeout(() => {
       + (syntax.status === 0 ? '' : ': ' + (syntax.error || 'exit ' + syntax.status)));
     ok(!s.includes(',,/*devin-zh*/'), '载荷前没有重复逗号');
     ok(!s.includes('__upgrade'), '旧版载荷已被完整替换');
-    // 注入方式必须是「合并进 mu（resources 对象）」而不是 init 之后 addResourceBundle：
+    const guard = GUARDS.find((g) => s.includes(g));
+    const root = guard ? ROOTS[guard] : 'mu';
+    const escRoot = root.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // 注入方式必须是「合并进资源根（resources 对象）」而不是 init 之后 addResourceBundle：
     // i18next 的 initAsync 默认 true，init 完成时用 resources 覆盖 bundle，
     // 后加的会被吃掉 —— 这正是界面显示原始 key 的根因。
     // ★ 必须是「逐命名空间 Object.assign」，不能整体浅合并：
     //   载荷只覆盖一部分 key（localSettings 199 个里 57 个），
     //   若 Object.assign(mu, zh) 整体替换，未翻译的 7,843 个英文 key 会消失，
     //   界面回退成显示 key 本身（localSettings.general.openEditorSettings.label）。
-    ok(/\/\*devin-zh\*\/Object\.assign\(mu[.\[]/.test(s),
+    ok(new RegExp('\\/\\*devin-zh\\*\\/' + escRoot + '&&\\(Object\\.assign\\(' + escRoot + '[.\\[]').test(s),
       '载荷逐命名空间合并（保留未翻译的英文 key）');
-    ok(!/\/\*devin-zh\*\/Object\.assign\(mu\|\|\{\},/.test(s),
-      '没有整体浅合并 mu 的旧形态');
+    ok(!new RegExp('\\/\\*devin-zh\\*\\/Object\\.assign\\(' + escRoot + '\\|\\|\\{\\},').test(s),
+      '没有整体浅合并 ' + root + ' 的旧形态');
     ok(!/Mt\.isInitialized\|\|Eu\(\),Mt\.addResourceBundle/.test(s),
       '没有残留旧式 addResourceBundle 载荷');
-    const guard = GUARDS.find((g) => s.includes(g));
     ok(!!guard, '原始初始化锚点保留（不破坏 Devin 自身逻辑）'
       + (guard ? '：' + guard : ''));
     ok(s.split('/*devin-zh*/').length === 2, '载荷只有一份（幂等）');
@@ -335,8 +342,8 @@ setTimeout(() => {
     const posAnchor = guard ? s.indexOf(guard) : -1;
     ok(posMark >= 0 && posAnchor >= 0 && posMark < posAnchor,
       '载荷位于初始化锚点之前（init 时中文已就位）');
-    // 尾逗号会让整个 chunk 语法错误、Devin 起不来（两种守卫形态都查）
-    ok(!/(?:Mt\.isInitialized\|\|Eu\(\)|at\.isInitialized\|\|Jd\(\))\s*,\s*\}/.test(s),
+    // 尾逗号会让整个 chunk 语法错误、Devin 起不来（三种守卫形态都查）
+    ok(!/(?:Mt\.isInitialized\|\|Eu\(\)|at\.isInitialized\|\|Jd\(\)|ut\.isInitialized\|\|Mf\(\))\s*,\s*\}/.test(s),
       '锚点后无残留尾逗号（语法安全）');
 
     // 载荷的 key 必须真的能在 en 资源树里查到。
@@ -352,14 +359,14 @@ setTimeout(() => {
       const body = s.slice(a, b);
 
       const payload = {};
-      const reAssign = /Object\.assign\(mu(?:\.([A-Za-z_$][\w$]*)|\[("(?:[^"\\]|\\.)*")\])\|\|/g;
+      const reAssign = new RegExp('Object\\.assign\\(' + escRoot + '(?:\\.([A-Za-z_$][\\w$]*)|\\[("(?:[^"\\\\]|\\\\.)*")\\])\\|\\|', 'g');
       let m;
       while ((m = reAssign.exec(body))) {
         const ns = m[1] || JSON.parse(m[2]);
-        // 跳过 `||(mu.x={})` 里那个空对象，定位真正的载荷 '{'
-        const guard = body.indexOf('={})', m.index + m[0].length);
-        const ob = guard >= 0
-          ? body.indexOf('{', guard + 4)
+        // 跳过 `||(根.x={})` 里那个空对象，定位真正的载荷 '{'
+        const guardIdx = body.indexOf('={})', m.index + m[0].length);
+        const ob = guardIdx >= 0
+          ? body.indexOf('{', guardIdx + 4)
           : body.indexOf('{', m.index + m[0].length);
         if (ob < 0) continue;
         let depth = 0, k = ob, q = null;
